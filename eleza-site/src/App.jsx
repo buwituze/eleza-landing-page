@@ -1,7 +1,6 @@
 // Add your details here
 const CALENDAR_LINK = ""; // e.g. "https://calendly.com/your-name/30min"
 const CONTACT_EMAIL = "hello@example.com"; // replace with Eleza's email
-const LOGO = ""; // put your logo in public/images, then e.g. "/images/logo.png"
 const DEMO_VIDEO = "https://www.youtube.com/watch?v=eytoW0B4a8g";
 
 const steps = [
@@ -24,11 +23,14 @@ const funding = [
   "A machine learning engineer and a healthcare facilities adviser to prepare a safe pilot",
 ];
 
-function Logo() {
+function Logo({ full = false }) {
   return (
-    <a className="logo" href="#top">
-      {LOGO ? <img src={LOGO} alt="" /> : <span className="logo-space">Logo</span>}
-      Eleza
+    <a className={`logo ${full ? "logo-full" : "logo-navbar"}`} href="#top" aria-label="Eleza home">
+      <img
+        src={full ? "/images/FullLogo.png" : "/images/navbar%20logo.png"}
+        alt={full ? "Eleza" : ""}
+      />
+      {!full && <span>Eleza</span>}
     </a>
   );
 }
@@ -47,14 +49,16 @@ export default function App() {
     <div className="page" id="top">
       <style>{css}</style>
 
-      <header className="wrap nav">
-        <Logo />
-        <nav>
-          <a href="#how">How it works</a>
-          <a href="#benefits">Benefits</a>
-          <a href="#safety">Safety</a>
-          <a href="#contact">Contact</a>
-        </nav>
+      <header className="site-header">
+        <div className="wrap nav">
+          <Logo />
+          <nav>
+            <a href="#how">How it works</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#safety">Safety</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
       </header>
 
       <main>
@@ -70,8 +74,10 @@ export default function App() {
               <BookButton />
             </div>
           </div>
-          <img src="/images/kiosk-kinyarwanda.png"
-            alt="Eleza welcome screen in Kinyarwanda with a large microphone button and a language choice" />
+          <figure className="hero-visual">
+            <img src="/images/kiosk-kinyarwanda.png"
+              alt="Eleza welcome screen in Kinyarwanda with a large microphone button and a language choice" />
+          </figure>
         </section>
 
         <section className="soft">
@@ -95,15 +101,18 @@ export default function App() {
           <ol className="grid four">
             {steps.map(([t, d]) => (<li key={t}><h3>{t}</h3><p>{d}</p></li>))}
           </ol>
-          <div className="grid two shots">
-            <figure>
-              <img src="/images/kiosk-english.png" alt="Eleza welcome screen in English" />
-              <figcaption>Patients choose the language they are comfortable with.</figcaption>
-            </figure>
-            <figure>
-              <img src="/images/directions.png" alt="Kinyarwanda screen showing queue number 1 for Dermatology" />
-              <figcaption>Each patient receives a queue number and clear directions.</figcaption>
-            </figure>
+          <div className="screenshots">
+            <h3>What patients see on the kiosk</h3>
+            <div className="grid two shots">
+              <figure>
+                <img src="/images/kiosk-english.png" alt="Eleza welcome screen in English" />
+                <figcaption>Patients choose the language they are comfortable with.</figcaption>
+              </figure>
+              <figure>
+                <img src="/images/directions.png" alt="Kinyarwanda screen showing queue number 1 for Dermatology" />
+                <figcaption>Each patient receives a queue number and clear directions.</figcaption>
+              </figure>
+            </div>
           </div>
         </section>
 
@@ -156,7 +165,7 @@ export default function App() {
       <footer className="site-footer" id="contact">
         <div className="wrap footer-inner">
           <div className="footer-brand">
-            <Logo />
+            <Logo full />
             <p>Voice check-in for hospitals. Kigali, Rwanda.</p>
           </div>
           <div className="footer-contact">
@@ -185,6 +194,7 @@ html{scroll-behavior:smooth}
 .wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
 section.wrap,.soft{padding-top:88px;padding-bottom:88px}
 .soft{background:#f6f7f2}
+section[id],footer[id]{scroll-margin-top:92px}
 h1,h2,h3{line-height:1.2}
 h1,h2{color:#8B9E3A}
 h1{max-width:16ch;font-size:clamp(2.1rem,4.5vw,3.3rem);margin-bottom:20px;letter-spacing:-.035em}
@@ -196,14 +206,19 @@ a{color:#111}
 a:focus-visible{outline:3px solid #8B9E3A;outline-offset:3px}
 img{display:block;width:100%;height:auto}
 .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:20px;padding-bottom:20px}
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,32,24,.08)}
 .logo{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:700;text-decoration:none}
 .logo img{width:auto;height:40px}
-.logo-space{display:grid;place-items:center;width:40px;height:40px;border:1px dashed #999;font-size:.65rem;color:#666}
+.logo-navbar img{height:44px}
+.logo-full{display:block;width:180px;height:180px;overflow:hidden;border-radius:12px;background:#fff}
+.logo-full img{width:180px;height:180px;max-width:none;object-fit:cover}
 nav{display:flex;gap:clamp(16px,2vw,28px);flex-wrap:wrap}
 nav a{text-decoration:none;transition:color .15s ease}
 nav a:hover{color:#687b24}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero > div{max-width:560px}
+.hero-visual{min-width:0}
+.hero-visual img{border:1px solid #e3e7d9;border-radius:12px}
 .lead{font-size:1.12rem;color:#41483f}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-block;padding:13px 24px;border-radius:7px;border:1px solid #172018;font-weight:700;text-decoration:none;text-align:center;transition:background .15s ease,color .15s ease,transform .15s ease}
@@ -221,6 +236,9 @@ ol.four li::before{content:counter(s,decimal-leading-zero);display:block;margin-
 .facts p,.soft .grid.three > div{padding:24px;border:1px solid #e3e7d9;border-radius:12px;background:#fff}
 .facts p+p{margin-top:0}
 .facts strong{display:block;margin-bottom:4px;font-size:1.8rem;line-height:1.2;color:#8B9E3A}
+.screenshots{margin-top:56px}
+.screenshots h3{margin-bottom:18px}
+.shots{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px;margin:0 auto;gap:28px}
 .shots figure{min-width:0}
 .shots img{aspect-ratio:2/1;object-fit:contain;padding:8px;border:1px solid #e3e7d9;border-radius:12px;background:#fff}
 figcaption{margin-top:10px;font-size:.95rem;color:#596055}
@@ -233,7 +251,7 @@ section.grid > div{padding:28px;border:1px solid #e3e7d9;border-radius:12px;back
 .site-footer h3{color:#fff}
 .site-footer a{color:#f5f6f1}
 .site-footer .logo{margin-bottom:12px;color:#fff}
-.site-footer .logo-space{border-color:#aab49e;color:#e2e8d8}
+.site-footer .logo-full{margin-bottom:16px}
 .footer-contact .footer-email{display:inline-block;margin-bottom:12px;font-weight:700}
 .footer-links{display:grid;align-content:start;gap:10px}
 .footer-links a{width:max-content;text-decoration:none}
