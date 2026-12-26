@@ -1,122 +1,223 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// Add your details here
+const CALENDAR_LINK = ""; // e.g. "https://calendly.com/your-name/30min"
+const CONTACT_EMAIL = "hello@example.com"; // replace with Eleza's email
+const LOGO = ""; // put your logo in public/images, then e.g. "/images/logo.png"
+const DEMO_VIDEO = "https://www.youtube.com/watch?v=eytoW0B4a8g";
 
-function App() {
-  const [count, setCount] = useState(0)
+const steps = [
+  ["The patient speaks", "At the hospital entrance, they press one button and say how they feel, in Kinyarwanda or English. There is nothing to type or read."],
+  ["Eleza asks a few more questions", "It follows up out loud, so details that are easy to miss in a short visit are captured."],
+  ["The patient is directed", "Eleza suggests how urgent the visit is, gives a queue number and says where to wait. A text message confirms it."],
+  ["The doctor is prepared", "A short summary reaches the doctor before the consultation, with the patient’s own words available to review."],
+];
 
+const benefits = [
+  ["For patients", "Patients explain what is wrong in their own language, without filling in a form."],
+  ["For doctors", "An early view of each patient’s concerns supports faster clinical decisions, including who should be seen first, without waiting for that patient’s turn."],
+  ["For hospitals", "A clearer view of who is waiting and who may need attention first, so teams can act sooner. Patients, doctors and rooms are managed in one place."],
+];
+
+const funding = [
+  "Reliable hosting, so Eleza is available whenever a hospital needs it",
+  "A more natural Kinyarwanda voice, especially for older patients",
+  "Shorter waits between questions, and suitable kiosk equipment",
+  "A machine learning engineer and a healthcare facilities adviser to prepare a safe pilot",
+];
+
+function Logo() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <a className="logo" href="#top">
+      {LOGO ? <img src={LOGO} alt="" /> : <span className="logo-space">Logo</span>}
+      Eleza
+    </a>
+  );
 }
 
-export default App
+function BookButton() {
+  return (
+    <a className="btn outline" href={CALENDAR_LINK || "#contact"}
+      {...(CALENDAR_LINK ? { target: "_blank", rel: "noreferrer" } : {})}>
+      Book a call
+    </a>
+  );
+}
+
+export default function App() {
+  return (
+    <div className="page" id="top">
+      <style>{css}</style>
+
+      <header className="wrap nav">
+        <Logo />
+        <nav>
+          <a href="#how">How it works</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#safety">Safety</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="wrap hero">
+          <div>
+            <h1>Better informed care, from the moment patients arrive</h1>
+            <p className="lead">
+              Eleza is a voice check-in for hospitals in Rwanda. Patients describe how they feel in
+              Kinyarwanda or English, and doctors receive a clear summary before the consultation.
+            </p>
+            <div className="actions">
+              <a className="btn solid" href={DEMO_VIDEO} target="_blank" rel="noreferrer">Watch the demo</a>
+              <BookButton />
+            </div>
+          </div>
+          <img src="/images/kiosk-kinyarwanda.png"
+            alt="Eleza welcome screen in Kinyarwanda with a large microphone button and a language choice" />
+        </section>
+
+        <section className="soft">
+          <div className="wrap">
+            <h2>Long queues, short consultations</h2>
+            <p>
+              Patients in busy hospitals can wait for hours for a few minutes with a doctor, who often
+              starts with little information. Forms that depend on reading, typing and a steady
+              connection leave many people behind.
+            </p>
+            <div className="grid three facts">
+              <p><strong>Fewer than 2</strong>doctors for every 10,000 people in Rwanda</p>
+              <p><strong>About 1 in 5</strong>people cannot read or write, based on the 2022 census</p>
+              <p><strong>Nearly all</strong>Rwandans speak Kinyarwanda</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="wrap" id="how">
+          <h2>How Eleza works</h2>
+          <ol className="grid four">
+            {steps.map(([t, d]) => (<li key={t}><h3>{t}</h3><p>{d}</p></li>))}
+          </ol>
+          <div className="grid two shots">
+            <figure>
+              <img src="/images/kiosk-english.png" alt="Eleza welcome screen in English" />
+              <figcaption>Patients choose the language they are comfortable with.</figcaption>
+            </figure>
+            <figure>
+              <img src="/images/directions.png" alt="Kinyarwanda screen showing queue number 1 for Dermatology" />
+              <figcaption>Each patient receives a queue number and clear directions.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="soft" id="benefits">
+          <div className="wrap">
+            <h2>Faster, better informed decisions</h2>
+            <div className="grid three">
+              {benefits.map(([t, d]) => (<div key={t}><h3>{t}</h3><p>{d}</p></div>))}
+            </div>
+          </div>
+        </section>
+
+        <section className="wrap grid two" id="safety">
+          <div>
+            <h2>Care stays with clinicians</h2>
+            <p>Eleza supports hospital staff. It does not diagnose illness or recommend treatment.</p>
+            <p>
+              It is designed to mark reported warning signs, such as chest pain with difficulty
+              breathing, as urgent. Staff should always act on their own assessment.
+            </p>
+          </div>
+          <div>
+            <h2>Health information</h2>
+            <p>
+              What patients share is personal. Where the equipment allows, some processing happens on
+              the kiosk itself. Other steps, including translating Kinyarwanda, use online services.
+            </p>
+          </div>
+        </section>
+
+        <section className="soft" id="partner">
+          <div className="wrap grid two">
+            <div>
+              <h2>Partner with Eleza</h2>
+              <p>
+                Eleza is a working prototype, informed by feedback from Rwandan doctors and community
+                members. We are preparing for a hospital pilot and welcome conversations with
+                investors and healthcare organisations.
+              </p>
+              <div className="actions"><BookButton /></div>
+            </div>
+            <div>
+              <h3>What investment supports</h3>
+              <ul>{funding.map((f) => <li key={f}>{f}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="wrap" id="contact">
+        <div>
+          <Logo />
+          <p>Voice check-in for hospitals. Kigali, Rwanda.</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p>Benitha Uwituze Rutagengwa, Founder</p>
+        </div>
+        <p className="copy">© {new Date().getFullYear()} Eleza. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+const css = `
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+.page{font-family:'Atkinson Hyperlegible',Verdana,sans-serif;color:#111;background:#fff;line-height:1.6;font-size:1.05rem}
+.wrap{max-width:1100px;margin:0 auto;padding-left:24px;padding-right:24px}
+section.wrap,.soft{padding-top:80px;padding-bottom:80px}
+.soft{background:#fcfcfb}
+h1,h2,h3{line-height:1.2}
+h1,h2{color:#8B9E3A}
+h1{font-size:clamp(2.1rem,4.5vw,3.3rem);margin-bottom:20px}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:16px}
+h3{font-size:1.15rem;margin-bottom:8px}
+p{max-width:65ch}
+p+p{margin-top:12px}
+a{color:#111}
+a:focus-visible{outline:3px solid #8B9E3A;outline-offset:3px}
+img{display:block;width:100%;height:auto}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:20px;padding-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:700;text-decoration:none}
+.logo img{width:auto;height:40px}
+.logo-space{display:grid;place-items:center;width:40px;height:40px;border:1px dashed #999;font-size:.65rem;color:#666}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.lead{font-size:1.2rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:14px 28px;border-radius:6px;border:1px solid #111;font-weight:700;text-decoration:none;text-align:center}
+.solid{background:#8B9E3A;border-color:#8B9E3A}
+.grid{display:grid;gap:40px;margin-top:32px}
+.two{grid-template-columns:repeat(2,1fr)}
+.three{grid-template-columns:repeat(3,1fr)}
+.four{grid-template-columns:repeat(4,1fr)}
+ol.four{list-style:none;counter-reset:s}
+ol.four li{counter-increment:s}
+ol.four li::before{content:counter(s);display:block;font-size:1.8rem;font-weight:700;color:#B8860B}
+.facts strong{display:block;font-size:2rem;color:#8B9E3A}
+.shots img{aspect-ratio:2/1;object-fit:contain;background:#fff}
+figcaption{margin-top:8px;font-size:.95rem;color:#555}
+ul{padding-left:20px}
+li+li{margin-top:8px}
+section.grid{margin-top:0;margin-bottom:0}
+footer{display:grid;grid-template-columns:2fr 1fr;gap:32px;padding-top:56px;padding-bottom:32px}
+.copy{grid-column:1/-1;font-size:.9rem;color:#555}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+  .hero,.two,.three,footer{grid-template-columns:1fr}
+  section.wrap,.soft{padding-top:48px;padding-bottom:48px}
+}
+@media(max-width:480px){.four{grid-template-columns:1fr}.actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+`;
