@@ -75,7 +75,7 @@ export default function App() {
             </div>
           </div>
           <figure className="hero-visual">
-            <img src="/images/kiosk-kinyarwanda.png"
+            <img src="/images/Eleza mockup.png"
               alt="Eleza welcome screen in Kinyarwanda with a large microphone button and a language choice" />
           </figure>
         </section>
